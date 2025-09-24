@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CKD - Order your Food</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="page active">
+        <div class="splash-container">
+            <div class="status-bar">
+                <span class="time">9:27</span>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            
+            <div class="splash-content">
+                <div class="logo-section">
+                    <div class="food-image">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&h=200&fit=crop&crop=center" alt="Delicious Food" class="food-img">
+                    </div>
+                    <h1 class="brand-name">CKD</h1>
+                    <p class="tagline">Order your Food</p>
+                </div>
+                
+                <button class="get-meal-btn" onclick="goToHome()">
+                    Get a meal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home-screen" class="page">
+        <div class="home-container">
+            <div class="status-bar">
+                <span class="time">9:27</span>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+
+            <div class="home-header">
+                <div class="header-top">
+                    <i class="fas fa-bars menu-icon"></i>
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                
+                <div class="location-info">
+                    <h2>Work Place <i class="fas fa-map-marker-alt location-pin"></i></h2>
+                    <p>Choose your delicious food</p>
+                </div>
+
+                <div class="category-tabs">
+                    <div class="tab active">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="tab">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="tab">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tab">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-grid">
+                <div class="food-item" onclick="goToDetail('tandoori')">
+                    <div class="food-image-container">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=150&h=150&fit=crop&crop=center" alt="Tandoori Chicken">
+                        <i class="fas fa-heart favorite-icon"></i>
+                    </div>
+                    <div class="food-info">
+                        <h3>Tandoori Chicken</h3>
+                        <p class="price">₹ 285</p>
+                        <button class="add-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="food-item" onclick="goToDetail('lollipop')">
+                    <div class="food-image-container">
+                        <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=150&h=150&fit=crop&crop=center" alt="Chicken Lollipop">
+                        <i class="far fa-heart favorite-icon"></i>
+                    </div>
+                    <div class="food-info">
+                        <h3>Chicken Lollipop</h3>
+                        <p class="price">₹ 330</p>
+                        <button class="add-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="food-item discount" onclick="goToDetail('masala')">
+                    <div class="food-image-container">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=150&h=150&fit=crop&crop=center" alt="Paneer Masala">
+                        <i class="far fa-heart favorite-icon"></i>
+                        <div class="discount-badge">40% OFF</div>
+                    </div>
+                    <div class="food-info">
+                        <h3>Paneer Masala</h3>
+                        <p class="price">₹ 200</p>
+                        <button class="add-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="food-item" onclick="goToDetail('bhaji')">
+                    <div class="food-image-container">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=150&h=150&fit=crop&crop=center" alt="Pav Bhaji">
+                        <i class="far fa-heart favorite-icon"></i>
+                    </div>
+                    <div class="food-info">
+                        <h3>Pav Bhaji</h3>
+                        <p class="price">₹ 100</p>
+                        <button class="add-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <div class="cart-info">
+                    <span class="item-count">2 Items</span>
+                    <span class="total-price">₹ 545</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Screen -->
+    <div id="detail-screen" class="page">
+        <div class="detail-container">
+            <div class="status-bar">
+                <span class="time">9:27</span>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+
+            <div class="detail-header">
+                <button class="back-btn" onclick="goToHome()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <span class="page-title">HOME</span>
+            </div>
+
+            <div class="detail-content">
+                <div class="detail-image-container">
+                    <img id="detail-image" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=300&h=300&fit=crop&crop=center" alt="Food Item">
+                    <i class="fas fa-heart detail-favorite"></i>
+                </div>
+
+                <div class="detail-info">
+                    <div class="detail-title-section">
+                        <h2 id="detail-title">Tandoori Chicken</h2>
+                        <div class="detail-actions">
+                            <span class="quantity-badge">2</span>
+                            <button class="add-detail-btn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="detail-price">
+                        <span id="detail-price">₹ 320</span>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Recipe</h3>
+                        <p id="detail-recipe">Tandoori chicken is a dish of roasted chicken marinated in yogurt and generously spiced, giving the meat its trademark red colour. It is named for the cylindrical clay oven in which it is cooked, a tandoor.</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="location-section">
+                            <div class="section-header">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h3>Location</h3>
+                            </div>
+                            <p>226, Char Imly, Bhopal-462016</p>
+                        </div>
+
+                        <div class="time-section">
+                            <div class="section-header">
+                                <i class="fas fa-clock"></i>
+                                <h3>Time</h3>
+                            </div>
+                            <p>30 Min</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-cart-summary">
+                <div class="cart-info">
+                    <span class="item-count">2 Items</span>
+                    <span class="total-price">₹ 545</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
